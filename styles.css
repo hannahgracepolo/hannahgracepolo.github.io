@@ -53,6 +53,15 @@ section { padding: 80px 0; }
 .button { display: inline-block; background: var(--red); color: var(--on-red); font: 600 1rem/1.5 var(--body); text-decoration: none; padding: 13px 24px; }
 a.button:hover { background: #a02d21; }
 .text-link { font: 500 1rem/1.5 var(--body); text-underline-offset: 4px; }
+.featured { background: var(--charcoal); padding: 48px 0; }
+.featured-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 40px; align-items: center; }
+.featured h2 { margin-bottom: 14px; }
+.featured p { margin: 0; color: var(--muted); }
+.features { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.video.feature { flex-direction: row; align-items: center; gap: 18px; }
+.video.feature .poster { flex: 0 0 130px; }
+.feature .who { line-height: 1.4; color: var(--muted); }
+.feature .who b { display: block; margin-bottom: 4px; font-size: 1.25rem; color: var(--ink); }
 .hero-art { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; align-items: start; }
 .hero-art img { }
 .hero-art img:nth-child(2) { margin-top: 44px; }
@@ -161,6 +170,7 @@ dialog::backdrop { background: rgb(0 0 0 / .8); }
   .hero { padding: 44px 0 60px; }
   .hero-grid, .jobs article, .tools, .result { grid-template-columns: 1fr; }
   .hero-grid { gap: 40px; }
+  .featured-grid { grid-template-columns: 1fr; gap: 28px; }
   .words-grid { grid-template-columns: minmax(0, 340px); }
   .about-grid { grid-template-columns: 200px 1fr; gap: 32px; }
   .carousels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -173,6 +183,7 @@ dialog::backdrop { background: rgb(0 0 0 / .8); }
   .about-grid, .services, .carousels, .tops { grid-template-columns: 1fr; }
   .portrait { max-width: 220px; }
   .videos { grid-template-columns: 1fr 1fr; }
+  .features { grid-template-columns: 1fr; }
   .posts { grid-template-columns: 1fr 1fr; }
   .banners img, .banners img:nth-child(-n+2) { grid-column: 1 / -1; }
 }

@@ -97,6 +97,10 @@ for (const video of videos) {
   grid.append(card);
 }
 
+for (const button of document.querySelectorAll("[data-video]")) {
+  button.addEventListener("click", () => play(videos.find((video) => video.id === button.dataset.video)));
+}
+
 addFilters(document.getElementById("filters"), videos, "group");
 
 /* Carousels */

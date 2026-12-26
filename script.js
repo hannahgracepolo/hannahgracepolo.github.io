@@ -136,6 +136,9 @@ for (const carousel of carousels) {
 }
 addFilters(document.getElementById("carousel-filters"), carousels, "client");
 
+// Right-click would otherwise offer "Save video as".
+document.querySelector("#words video").addEventListener("contextmenu", (event) => event.preventDefault());
+
 /* Sections fade in once as they scroll into view. Anything already on screen stays put. */
 if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const watcher = new IntersectionObserver((entries) => {

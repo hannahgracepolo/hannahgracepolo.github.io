@@ -1,0 +1,131 @@
+const videos = [
+  { title: "The Midlife Mandate", id: "1kx3hgxQDUV0mCnt77fGAXo8Yy9hrfkU0", group: "Midlife reels", plain: true },
+  { title: "This is Midlife Mandate", id: "1Le4PI18VeMEOm3BzBMkC6C0YQ0JwdELZ", group: "Midlife reels" },
+  { title: "Midlife, but make it fun", id: "1wNfTWVi9qe72NpcMJFJx97hBV-cq19k4", group: "Midlife reels" },
+  { title: "I almost said no", id: "1iv1cY8MYZbWWYLxD8Luoz3sz_RvyPA56", group: "Midlife reels" },
+  { title: "Wait, this is for you", id: "1kJsX5dlTBQPaszqOPiWpxNMb0bkyKUTD", group: "Midlife reels" },
+  { title: "Behind every husband", id: "1eKnfB5LQxq89Gz_4aIrWmqk4rNSbI-oM", group: "Midlife reels" },
+  { title: "The Michele Smith", id: "1S_BPtmLG4sfU211cCvpS6JUMFfdE-TpF", group: "Midlife reels" },
+  { title: "Where do emotions live in your body?", id: "1jcZ3xELosibOSXY621jl1z73gn8kz4HY", group: "Education reels" },
+  { title: "Anger is your body's alarm system", id: "1NMRRgezvjEoB4wWt4lcaha20nu9X_2EP", group: "Education reels" },
+  { title: "What if your emotions weren't wrong?", id: "1_17YnKPsFuuTdRFi7hK17ZuQ3lwaChlT", group: "Education reels" },
+  { title: "Hi, I'm Berit Elizabeth", id: "1VRsFE36duTsPWb7EQ4IjX9EwuBhTwIok", group: "Education reels" },
+  { title: "Doug Willmore", id: "1e6dmBz_Gh99BFBJOzxx_NzrvAYbGbB2_", group: "YouTube Shorts" },
+  { title: "Brad Feld", id: "181ekgAbQPsP05XFpm6vfGnpf928AP2Za", group: "YouTube Shorts" },
+  { title: "Before and after walkthrough", id: "1btnkKCcfCfNnM67sPQGIKlW1zElHFhSS", group: "More edits" },
+  { title: "My Cozy Weekend", id: "1tBrXZJTjo6LMQMizmjjQt0sBQ2s_1TD0", group: "More edits" },
+  { title: "Event video", id: "1bdG-nFgsubUUrHCv2r8tNXFPmvZWm8sB", group: "More edits" }
+];
+
+const carousels = [
+  { title: "OCD in Kids: What It Actually Looks Like in Session", client: "The Child Therapist Hub", prefix: "ocd", slides: [1, 2, 3, 4, 5] },
+  { title: "7 Common Mistakes Child Therapists Make With Harm OCD", client: "The Child Therapist Hub", prefix: "harm", slides: [1, 2, 3, 4, 5, 6, 7, 8, 9] },
+  { title: "Books I Actually Recommend to Parents", client: "The Child Therapist Hub", prefix: "books", slides: [1, 2, 3, 4] },
+  { title: "School Avoidance: Where to Start", client: "The Child Therapist Hub", prefix: "school", slides: [1, 2, 3, 4, 5] },
+  { title: "Therapist Burnout Is Real", client: "The Child Therapist Hub", prefix: "burnout", slides: [1, 2, 3, 4, 5] },
+  { title: "5 Exposure Games for Social Anxiety", client: "The Child Therapist Hub", prefix: "games", slides: [1, 2, 3, 4, 5, 6] },
+  { title: "3 Places Your Profit Is Leaking Right Now", client: "Symmetrical Solutions", prefix: "leak", slides: [1, 2, 3, 4, 5, 6] },
+  { title: "You're Not Ready for a CFO", client: "Symmetrical Solutions", prefix: "cfo", slides: [1, 2, 3, 4, 5, 6] },
+  { title: "5 Lies You Believe About Your Emotions", client: "Laura Slezinger", prefix: "lies", slides: [1, 2, 3, 4, 5, 6] },
+  { title: "Anxiousness Isn't Failure, It's a Signal", client: "Non-Anxious Mom", prefix: "mamas", slides: [1, 2, 3, 4, 5] },
+  { title: "3 Things Every Woman Should Do in Her 50s", client: "Midlife content", prefix: "things", slides: [1, 2, 3, 4, 5, 6, 7, 8, 9] },
+  { title: "Finding Peace through Faith in Midlife", client: "Midlife content", prefix: "peace", slides: [1, 2, 3, 4, 5, 6, 7, 8] },
+  { title: "3 Things I Learned about Empty Nesting", client: "Midlife content", prefix: "nest", slides: [1, 2, 4, 5, 6, 7, 8] }
+];
+
+function el(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children);
+  return node;
+}
+
+// Adds a row of buttons that show only the items in one group.
+function addFilters(bar, items, key) {
+  for (const name of ["All", ...new Set(items.map((item) => item[key]))]) {
+    const button = el("button", { type: "button", textContent: name });
+    button.setAttribute("aria-pressed", String(name === "All"));
+    button.addEventListener("click", () => {
+      for (const other of bar.children) other.setAttribute("aria-pressed", String(other === button));
+      for (const item of items) {
+        item.card.hidden = name !== "All" && item[key] !== name;
+        item.refresh?.();
+      }
+    });
+    bar.append(button);
+  }
+}
+
+/* Videos */
+const grid = document.getElementById("videos");
+const player = document.getElementById("player");
+const frame = document.getElementById("player-frame");
+
+function play(video) {
+  document.getElementById("player-title").textContent = video.title;
+  document.getElementById("player-link").href = `https://drive.google.com/file/d/${video.id}/view`;
+  frame.replaceChildren(el("iframe", {
+    src: `https://drive.google.com/file/d/${video.id}/preview`,
+    title: video.title,
+    allow: "autoplay; fullscreen"
+  }));
+  player.showModal();
+}
+document.getElementById("player-close").addEventListener("click", () => player.close());
+player.addEventListener("click", (event) => { if (event.target === player) player.close(); });
+player.addEventListener("close", () => frame.replaceChildren()); // stops playback
+
+for (const video of videos) {
+  const poster = el("span", { className: "poster" });
+  const words = () => el("span", { className: "words", textContent: video.title, ariaHidden: "true" });
+  if (video.plain) {
+    poster.append(words());
+  } else {
+    const img = el("img", { alt: "", loading: "lazy", referrerPolicy: "no-referrer" });
+    img.addEventListener("error", () => img.replaceWith(words()));
+    img.src = `https://drive.google.com/thumbnail?id=${video.id}&sz=w500`;
+    poster.append(img);
+  }
+  poster.append(el("span", { className: "play" }));
+  const card = el("button", { type: "button", className: "video" }, poster,
+    el("span", { className: "label", textContent: video.title }));
+  card.setAttribute("aria-label", `Play video: ${video.title}`);
+  card.addEventListener("click", () => play(video));
+  video.card = card;
+  grid.append(card);
+}
+
+addFilters(document.getElementById("filters"), videos, "group");
+
+/* Carousels */
+for (const carousel of carousels) {
+  const { title, client, prefix, slides } = carousel;
+  const total = slides.length;
+  const track = el("div", { className: "track", tabIndex: 0 }, ...slides.map((n, i) => el("img", {
+    loading: "lazy", width: 960, height: 1200,
+    alt: `${title}, slide ${i + 1} of ${total}`, src: `${prefix}-${n}.jpg`
+  })));
+  track.setAttribute("role", "group");
+  track.setAttribute("aria-label", title);
+  const back = el("button", { type: "button", textContent: "Back", disabled: true });
+  const next = el("button", { type: "button", textContent: "Next" });
+  const count = el("span", { textContent: `1 of ${total}` });
+  back.setAttribute("aria-label", `Previous slide: ${title}`);
+  next.setAttribute("aria-label", `Next slide: ${title}`);
+  const position = () => Math.round(track.scrollLeft / track.clientWidth);
+  const go = (step) => track.scrollTo({ left: (position() + step) * track.clientWidth, behavior: "smooth" });
+  back.addEventListener("click", () => go(-1));
+  next.addEventListener("click", () => go(1));
+  carousel.refresh = () => {
+    if (!track.clientWidth) return; // hidden by a filter
+    const now = position();
+    count.textContent = `${now + 1} of ${total}`;
+    back.disabled = now === 0;
+    next.disabled = now === total - 1;
+  };
+  track.addEventListener("scroll", carousel.refresh);
+  carousel.card = el("div", { className: "carousel" }, track,
+    el("h4", { textContent: title }), el("p", { className: "client", textContent: client }),
+    el("div", { className: "controls" }, back, next, count));
+  document.getElementById("carousels").append(carousel.card);
+}
+addFilters(document.getElementById("carousel-filters"), carousels, "client");

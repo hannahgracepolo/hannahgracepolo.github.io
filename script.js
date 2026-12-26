@@ -1,4 +1,9 @@
 const videos = [
+  { title: "Raiding the shelf", cover: "raiding-the-shelf", id: "1LrL7QWwlVolU0zk5fq6iiT4gNBE03PgG", group: "The Child Therapist Hub" },
+  { title: "Parent check-in", cover: "parent-check-in", id: "1c_PJTJxV0JaZnO1pRUG96JvRazew1KcB", group: "The Child Therapist Hub" },
+  { title: "Office tour", cover: "office-tour", id: "1HOWgLbhHbLQcg61W-oSq4QEr-mbGeRyc", group: "The Child Therapist Hub" },
+  { title: "Five favorite games", cover: "five-favorite-games", id: "11MEz8NwULC6Q_UHNgeUlYOARxu-_gIOS", group: "The Child Therapist Hub" },
+  { title: "Dawn Huebner guest event", cover: "dawn-huebner-guest-event", id: "1M6tJigA3jBJJA5nmPKMXAXsGtKreFeAf", group: "The Child Therapist Hub" },
   { title: "The Midlife Mandate", cover: "the-midlife-mandate", id: "1kx3hgxQDUV0mCnt77fGAXo8Yy9hrfkU0", group: "Midlife reels" },
   { title: "This is Midlife Mandate", cover: "this-is-midlife-mandate", id: "1Le4PI18VeMEOm3BzBMkC6C0YQ0JwdELZ", group: "Midlife reels" },
   { title: "Midlife, but make it fun", cover: "midlife-but-make-it-fun", id: "1wNfTWVi9qe72NpcMJFJx97hBV-cq19k4", group: "Midlife reels" },

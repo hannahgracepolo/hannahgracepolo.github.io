@@ -65,7 +65,6 @@ const frame = document.getElementById("player-frame");
 
 function play(video) {
   document.getElementById("player-title").textContent = video.title;
-  document.getElementById("player-link").href = `https://drive.google.com/file/d/${video.id}/view`;
   frame.replaceChildren(el("iframe", {
     src: `https://drive.google.com/file/d/${video.id}/preview`,
     title: video.title,
@@ -136,3 +135,20 @@ for (const carousel of carousels) {
   document.getElementById("carousels").append(carousel.card);
 }
 addFilters(document.getElementById("carousel-filters"), carousels, "client");
+
+/* Sections fade in once as they scroll into view. Anything already on screen stays put. */
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const watcher = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      target.classList.add("seen");
+      watcher.unobserve(target);
+      target.addEventListener("transitionend", () => target.classList.remove("reveal", "seen"), { once: true });
+    }
+  }, { rootMargin: "0px 0px -8% 0px" });
+  for (const block of document.querySelectorAll("section:not(.hero) > .wrap > *")) {
+    if (block.getBoundingClientRect().top < innerHeight) continue;
+    block.classList.add("reveal");
+    watcher.observe(block);
+  }
+}

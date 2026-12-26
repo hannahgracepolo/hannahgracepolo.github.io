@@ -1,23 +1,23 @@
 const videos = [
-  { title: "The Midlife Mandate", id: "1kx3hgxQDUV0mCnt77fGAXo8Yy9hrfkU0", group: "Midlife reels", plain: true },
-  { title: "This is Midlife Mandate", id: "1Le4PI18VeMEOm3BzBMkC6C0YQ0JwdELZ", group: "Midlife reels" },
-  { title: "Midlife, but make it fun", id: "1wNfTWVi9qe72NpcMJFJx97hBV-cq19k4", group: "Midlife reels" },
-  { title: "I almost said no", id: "1iv1cY8MYZbWWYLxD8Luoz3sz_RvyPA56", group: "Midlife reels" },
-  { title: "Wait, this is for you", id: "1kJsX5dlTBQPaszqOPiWpxNMb0bkyKUTD", group: "Midlife reels" },
-  { title: "Behind every husband", id: "1eKnfB5LQxq89Gz_4aIrWmqk4rNSbI-oM", group: "Midlife reels" },
-  { title: "The Michele Smith", id: "1S_BPtmLG4sfU211cCvpS6JUMFfdE-TpF", group: "Midlife reels" },
-  { title: "Where do emotions live in your body?", id: "1jcZ3xELosibOSXY621jl1z73gn8kz4HY", group: "Education reels" },
-  { title: "Anger is your body's alarm system", id: "1NMRRgezvjEoB4wWt4lcaha20nu9X_2EP", group: "Education reels" },
-  { title: "What if your emotions weren't wrong?", id: "1_17YnKPsFuuTdRFi7hK17ZuQ3lwaChlT", group: "Education reels" },
-  { title: "Hi, I'm Berit Elizabeth", id: "1VRsFE36duTsPWb7EQ4IjX9EwuBhTwIok", group: "Education reels" },
-  { title: "What if your shopping could change a life?", id: "1YxzyTfSCW3zNN3ip2oVQY4wKZBy0f9cn", group: "Faith and mission" },
-  { title: "Jesus didn't call us to comfort", id: "16MySxtzeBnKoaapaGu7BQJn1DmqRRqGo", group: "Faith and mission" },
-  { title: "One small yes to God", id: "1E2lMqj_ivvG0VC5YmexG6IheWOI_wud0", group: "Faith and mission", plain: true },
-  { title: "Doug Willmore", id: "1e6dmBz_Gh99BFBJOzxx_NzrvAYbGbB2_", group: "YouTube Shorts" },
-  { title: "Brad Feld", id: "181ekgAbQPsP05XFpm6vfGnpf928AP2Za", group: "YouTube Shorts" },
-  { title: "Before and after walkthrough", id: "1btnkKCcfCfNnM67sPQGIKlW1zElHFhSS", group: "More edits" },
-  { title: "My Cozy Weekend", id: "1tBrXZJTjo6LMQMizmjjQt0sBQ2s_1TD0", group: "More edits" },
-  { title: "Event video", id: "1bdG-nFgsubUUrHCv2r8tNXFPmvZWm8sB", group: "More edits" }
+  { title: "The Midlife Mandate", cover: "the-midlife-mandate", id: "1kx3hgxQDUV0mCnt77fGAXo8Yy9hrfkU0", group: "Midlife reels" },
+  { title: "This is Midlife Mandate", cover: "this-is-midlife-mandate", id: "1Le4PI18VeMEOm3BzBMkC6C0YQ0JwdELZ", group: "Midlife reels" },
+  { title: "Midlife, but make it fun", cover: "midlife-but-make-it-fun", id: "1wNfTWVi9qe72NpcMJFJx97hBV-cq19k4", group: "Midlife reels" },
+  { title: "I almost said no", cover: "i-almost-said-no", id: "1iv1cY8MYZbWWYLxD8Luoz3sz_RvyPA56", group: "Midlife reels" },
+  { title: "Wait, this is for you", cover: "wait-this-is-for-you", id: "1kJsX5dlTBQPaszqOPiWpxNMb0bkyKUTD", group: "Midlife reels" },
+  { title: "Behind every husband", cover: "behind-every-husband", id: "1eKnfB5LQxq89Gz_4aIrWmqk4rNSbI-oM", group: "Midlife reels" },
+  { title: "The Michele Smith", cover: "the-michele-smith", id: "1S_BPtmLG4sfU211cCvpS6JUMFfdE-TpF", group: "Midlife reels" },
+  { title: "Where do emotions live in your body?", cover: "where-do-emotions-live-in-your-body", id: "1jcZ3xELosibOSXY621jl1z73gn8kz4HY", group: "Education reels" },
+  { title: "Anger is your body's alarm system", cover: "anger-is-your-bodys-alarm-system", id: "1NMRRgezvjEoB4wWt4lcaha20nu9X_2EP", group: "Education reels" },
+  { title: "What if your emotions weren't wrong?", cover: "what-if-your-emotions-werent-wrong", id: "1_17YnKPsFuuTdRFi7hK17ZuQ3lwaChlT", group: "Education reels" },
+  { title: "Hi, I'm Berit Elizabeth", cover: "hi-im-berit-elizabeth", id: "1VRsFE36duTsPWb7EQ4IjX9EwuBhTwIok", group: "Education reels" },
+  { title: "What if your shopping could change a life?", cover: "what-if-your-shopping-could-change-a-life", id: "1YxzyTfSCW3zNN3ip2oVQY4wKZBy0f9cn", group: "Faith and mission" },
+  { title: "Jesus didn't call us to comfort", cover: "jesus-didnt-call-us-to-comfort", id: "16MySxtzeBnKoaapaGu7BQJn1DmqRRqGo", group: "Faith and mission" },
+  { title: "One small yes to God", id: "1E2lMqj_ivvG0VC5YmexG6IheWOI_wud0", group: "Faith and mission" },
+  { title: "Doug Willmore", cover: "doug-willmore", id: "1e6dmBz_Gh99BFBJOzxx_NzrvAYbGbB2_", group: "YouTube Shorts" },
+  { title: "Brad Feld", cover: "brad-feld", id: "181ekgAbQPsP05XFpm6vfGnpf928AP2Za", group: "YouTube Shorts" },
+  { title: "Before and after walkthrough", cover: "before-and-after-walkthrough", id: "1btnkKCcfCfNnM67sPQGIKlW1zElHFhSS", group: "More edits" },
+  { title: "My Cozy Weekend", cover: "my-cozy-weekend", id: "1tBrXZJTjo6LMQMizmjjQt0sBQ2s_1TD0", group: "More edits" },
+  { title: "Event video", cover: "event-video", id: "1bdG-nFgsubUUrHCv2r8tNXFPmvZWm8sB", group: "More edits" }
 ];
 
 const carousels = [
@@ -80,13 +80,13 @@ player.addEventListener("close", () => frame.replaceChildren()); // stops playba
 for (const video of videos) {
   const poster = el("span", { className: "poster" });
   const words = () => el("span", { className: "words", textContent: video.title, ariaHidden: "true" });
-  if (video.plain) {
-    poster.append(words());
-  } else {
-    const img = el("img", { alt: "", loading: "lazy", referrerPolicy: "no-referrer" });
+  if (video.cover) {
+    const img = el("img", { alt: "", loading: "lazy" });
     img.addEventListener("error", () => img.replaceWith(words()));
-    img.src = `https://drive.google.com/thumbnail?id=${video.id}&sz=w500`;
+    img.src = `video-${video.cover}.jpg`;
     poster.append(img);
+  } else {
+    poster.append(words());
   }
   poster.append(el("span", { className: "play" }));
   const card = el("button", { type: "button", className: "video" }, poster,

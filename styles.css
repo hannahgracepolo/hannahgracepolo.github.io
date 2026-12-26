@@ -94,6 +94,7 @@ dd { margin: 6px 0 0; color: var(--muted); max-width: 46ch; }
 .stat { margin: 0 0 8px; color: var(--muted); line-height: 1.35; }
 .stat b { display: block; font: 400 2.4rem/1 var(--head); letter-spacing: .02em; color: var(--orange); }
 .when { margin: 0; color: var(--muted); font-size: 1rem; }
+.note { margin: 24px 0 0; color: var(--muted); font-size: 1rem; }
 .waiting { min-height: 120px; }
 
 .words-grid { display: grid; grid-template-columns: 340px 1fr; gap: 40px 56px; align-items: start; }

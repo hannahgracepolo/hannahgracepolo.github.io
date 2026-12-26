@@ -47,7 +47,6 @@ section { padding: 80px 0; }
 
 .hero { padding: 72px 0 88px; }
 .hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
-.hero-grid > div:first-child { padding-left: 52px; background: repeating-linear-gradient(90deg, var(--red) 0 5px, transparent 5px 10px) left / 25px 100% no-repeat; }
 .hero-grid.solo { grid-template-columns: 1fr; }
 .solo h1 { max-width: 14em; }
 .hero .lead { margin: 22px 0 30px; }
@@ -85,7 +84,6 @@ footer { padding: 26px 0; color: var(--muted); font: 400 1rem/1.5 var(--body); }
 @media (max-width: 600px) {
   html { scroll-padding-top: 100px; }
   .header-row { padding: 10px 0 4px; }
-  .hero-grid > div:first-child { padding-left: 40px; }
   nav { width: 100%; justify-content: space-between; gap: 4px; font-size: .875rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
